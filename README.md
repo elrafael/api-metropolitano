@@ -1,12 +1,73 @@
 # API Metropolitano
 
-Requer Node.js 20.12 ou superior. Configure `CONSUMER_KEY` e `CONSUMER_SECRET`
-no arquivo `.env` na raiz do projeto ou nas variáveis de ambiente do processo.
-Não compartilhe nem comite essas credenciais.
+An Express API that provides a local HTTP interface to data from the
+Metropolitano de Lisboa API. It retrieves information about station and line
+waiting times, station details, line service status, service intervals, and
+destinations, then returns the upstream JSON responses.
 
-Execute `npm run build` e depois `npm start`. A rota `/tempoEspera` obtém um
-access token usando as credenciais e consulta os tempos de espera. O serviço de
-token é compartilhado pelos controladores e mantém o token em memória por até
-3600 segundos, renovando-o um pouco antes de expirar. Cada processo mantém seu
-próprio cache; reiniciar a aplicação descarta o token. A conexão HTTPS verifica
-o certificado do servidor.
+## Data source and attribution
+
+The data is provided by **Metropolitano de Lisboa, E.P.E.** through the
+[Metropolitano de Lisboa API](https://api.metrolisboa.pt:8243/) and is licensed
+under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/legalcode).
+
+When redistributing or reusing the data, credit the original source and link to
+the license. For example:
+
+> Data source: Metropolitano de Lisboa, E.P.E., via the Metropolitano de Lisboa
+> API. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode).
+
+This attribution applies to the upstream data, not to this project's source
+code. The source code is licensed separately under the MIT License; see
+[LICENSE](LICENSE).
+
+## API endpoints
+
+All endpoints use `GET` and are available on the local server at
+`http://localhost:3000`.
+
+| Endpoint | Data |
+| --- | --- |
+| `/tempoEspera/Estacao/todos` | Waiting times for all stations |
+| `/tempoEspera/Estacao/:id` | Waiting times for a station |
+| `/tempoEspera/Linha/:id` | Waiting times for a line |
+| `/infoEstacao/todos` | Information for all stations |
+| `/infoEstacao/:id` | Information for a station |
+| `/estadoLinha/todos` | Service status for all lines |
+| `/estadoLinha/linha/:id` | Service status for a line |
+| `/infoIntervalos/:linha/:dia` | Service interval for a line and day |
+| `/infoIntervalos/:linha/:dia/:hora` | Service interval for a line, day, and hour |
+| `/infoDestinos/todos` | Destination information |
+
+Replace path parameters such as `:id`, `:linha`, `:dia`, and `:hora` with the
+values expected by the Metropolitano API. Responses are passed through as JSON.
+
+## Requirements and configuration
+
+- Node.js 20.12 or later
+- API consumer credentials: `CONSUMER_KEY` and `CONSUMER_SECRET`
+- `BASE_URL`, the base URL for the Metropolitano API (for example,
+  `https://api.metrolisboa.pt:8243/`)
+
+Set these variables in a `.env` file in the project root or in the process
+environment. Keep credentials private and do not commit them.
+
+The service requests an access token using the OAuth client credentials flow
+and reuses it in memory until shortly before it expires. Each running process
+has its own token cache. HTTPS certificate verification is enabled.
+
+## Run locally
+
+```sh
+npm install
+npm run build
+npm start
+```
+
+The server listens on port `3000`.
+
+Run the test suite with:
+
+```sh
+npm test
+```
