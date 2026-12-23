@@ -71,3 +71,19 @@ Run the test suite with:
 ```sh
 npm test
 ```
+
+## Deployment
+
+Build the application on the server or in a container before starting it:
+
+```sh
+npm ci
+npm run build
+npm start
+```
+
+The build requires the development dependencies, including TypeScript. The
+generated `dist` directory is not committed; keep it and the production
+dependencies available at runtime, along with Node.js. Configure `BASE_URL`,
+`CONSUMER_KEY`, and `CONSUMER_SECRET` through the process environment or a
+local `.env` file. `npm start` runs the existing build and does not compile it.

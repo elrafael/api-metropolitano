@@ -5,10 +5,10 @@
   "license": "ISC",
   "author": "Rafael V. de Oliveira",
   "type": "module",
-  "main": "index.js",
+  "main": "dist/app.js",
   "scripts": {
-    "build": "tsc -p tsconfig.json && node scripts/emit-index.mjs",
-    "start": "node index.js",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/app.js",
     "pretest": "npm run build",
     "test": "node --test scripts/tempoEspera.test.mjs scripts/metropolitanoToken.test.mjs"
   },
