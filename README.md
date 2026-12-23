@@ -72,6 +72,24 @@ Run the test suite with:
 npm test
 ```
 
+## Run with Docker
+
+Build the image from the project root:
+
+```sh
+docker build -t api-metropolitano .
+```
+
+Run the container with the required environment variables from `.env`:
+
+```sh
+docker run --rm -p 3000:3000 --env-file .env api-metropolitano
+```
+
+Check that the server responds at `http://localhost:3000/`. The API endpoints
+that call Metropolitano require valid `BASE_URL`, `CONSUMER_KEY`, and
+`CONSUMER_SECRET` values. The `.env` file is not included in the Docker image.
+
 ## Deployment
 
 Build the application on the server or in a container before starting it:
