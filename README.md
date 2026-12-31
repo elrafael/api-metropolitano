@@ -65,6 +65,10 @@ npm start
 ```
 
 The server listens on port `3000`.
+Open `http://localhost:3000/` to access the interactive Swagger UI and try
+the API endpoints. The OpenAPI specification is available at `/openapi.json`.
+Requests to Metropolitano require the credentials configured above; credentials
+are used by the server and do not need to be entered in Swagger.
 
 Run the test suite with:
 
